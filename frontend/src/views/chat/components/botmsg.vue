@@ -586,4 +586,56 @@ onBeforeUnmount(() => {
     background: conic-gradient(from 90deg at 50% 50%, #fff 0deg, #676767 360deg) !important;
 
 }
+
+@media @mobile {
+    .bot_msg,
+    .content-wrapper,
+    .ai-markdown-template {
+        // 防止气泡内容（含 markdown 渲染的 div、img、iframe 等）撑破容器
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    .ai-markdown-template :deep(*) {
+        max-width: 100%;
+    }
+    .ai-markdown-template :deep(img),
+    .ai-markdown-template :deep(video) {
+        height: auto;
+    }
+    pre, code,
+    :deep(pre), :deep(code) {
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-width: 100%;
+    }
+    // 表格关键修复：
+    // 默认 <table> 是 display: table，不响应 overflow-x。
+    // 改成 display: block 后才能让表格自己横向滚动；此时 width:auto 等于父级宽度，
+    // 表格内容会按列自然换行（适合大多数案例，行数少、列短）。
+    // 实际"长内容溢出"由单元格内的 word-break 处理；列数过多时父级 overflow-x:hidden
+    // 仍会兜底切，但那种场景需要业务层控制（不是 UI 通用解）。
+    // -webkit-overflow-scrolling: touch 让 iOS 启用惯性滚动。
+    table,
+    :deep(table) {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+        width: auto;
+    }
+    // 单元格内容允许换行，长 token（如 URL、纯字母）允许 break
+    :deep(td),
+    :deep(th) {
+        white-space: normal;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    a {
+        word-break: break-all;
+    }
+}
 </style>

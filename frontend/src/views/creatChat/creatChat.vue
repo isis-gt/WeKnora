@@ -434,6 +434,50 @@ const handleKBEditorSuccess = (kbId: string) => {
     }
 }
 
+@media @mobile {
+    .dialogue-answers {
+        max-width: 100%;
+        padding: 0 12px;
+        box-sizing: border-box;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+    .suggested-questions-container {
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 0 12px;
+        // 上方 600px/750px 媒体查询定义了 transform: translateX(-250px) 和
+        // width: XXXpx !important，会把内部输入框推出视口；移动端必须重置。
+    }
+    .suggested-questions-grid {
+        width: 100%;
+        max-width: 100%;
+    }
+    .suggested-question-card {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+    .dialogue-title {
+        font-size: 22px;
+        text-align: center;
+        // 标题原本 28px 在 375px 视口下"知识触手可及"会贴边/被切，缩到 22px 并居中
+    }
+    // 重置 600/750 px 的硬编码偏移，避免输入框被 translateX 推出视口
+    .answers-input,
+    :deep(.answers-input) {
+        transform: translateX(0) !important; // 覆盖 600px 媒体查询的 translateX(-250px)
+        width: 100% !important;              // 覆盖硬编码 width: 300px !important
+        max-width: 100%;
+        left: 0;
+    }
+    :deep(.t-textarea__inner) {
+        width: 100% !important; // 覆盖 600px 媒体查询的 width: 300px !important
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
 </style>
 <style lang="less">
 .del-menu-popup {

@@ -35,6 +35,13 @@ export default defineConfig({
   define: {
     __FRONTEND_VERSION__: JSON.stringify(FRONTEND_VERSION),
   },
+  css: {
+    preprocessorOptions: {
+      less: {
+        additionalData: `@import "@/styles/breakpoints.less";\n`,
+      },
+    },
+  },
   plugins: [
     vue(),
     vueJsx(),

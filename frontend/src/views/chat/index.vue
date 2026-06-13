@@ -1716,4 +1716,64 @@ onBeforeRouteUpdate((to, from, next) => {
         color: var(--td-success-color);
     }
 }
+
+@media @mobile {
+  .chat {
+    min-width: 0;
+    max-width: 100%;
+    // 移动端去掉左右 padding，让子元素 .msg_list / .input-container 自带的 12px padding 生效，
+    // 否则两层 padding 叠加导致 .msg_list 实际宽度 = (vw - 40) + 24 > vw 触发横向溢出
+    padding-left: 0;
+    padding-right: 0;
+    // 桌面端 .chat 有 padding: 20px（统一），底部 20px 在移动端会让 input-container 离视口底部多 20px。
+    // 必须显式归零（顶部仍保留为汉堡按钮让位）。
+    padding-bottom: 0;
+    // 给汉堡按钮（fixed 在 (12,12) 占 ~40px，含 zoom 缩放后可能更大）让出空间，
+    // 避免遮挡首条消息文字
+    padding-top: 64px;
+    // dvh fallback：移动浏览器地址栏隐藏时，100vh 不会重新计算导致下方留白；
+    // 100dvh 跟随当前视口动态值。先写 100vh 作 fallback，再写 100dvh 覆盖。
+    // box-sizing: border-box（继承自 .chat 默认）已确保 padding 不撑出 100dvh。
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box; // 显式声明，避免被外部规则改成 content-box
+    overflow-x: hidden;
+    overflow-y: hidden; // .chat 自身不滚，由内部 .chat_scroll_box 滚动
+  }
+  .chat_scroll_box {
+    flex: 1 1 0%;
+    min-height: 0; // 让 flex 子能收缩到 0 以下并启用 overflow-y
+  }
+  .msg_list {
+    max-width: 100%;
+    padding: 0 12px;
+    box-sizing: border-box;
+    min-width: 0;
+    // 移动端最后一条消息和输入框之间不需要桌面端的 16px gap，让消息直接靠近 input。
+    // gap: 16px 是 .msg_list 桌面端定义，最后一条之后没有兄弟所以不影响 → 不动。
+  }
+  .input-container {
+    max-width: 100%;
+    padding: 0 12px 8px; // 给底部 8px 视觉缓冲（仍贴近底部，不再像 16px 那样飘）
+    box-sizing: border-box;
+    // 关键：贴底。flex-shrink: 0 已在桌面端样式里，这里清掉 margin 让它直接靠在 scroll_box 下沿
+    margin: 0;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+  .suggested-questions-container {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .msg-skeleton-list {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .agent-mode-indicator {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
 </style>

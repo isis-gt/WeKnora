@@ -379,6 +379,19 @@ const getWebSearchDisplayText = (item) => {
         }
     }
 }
+
+@media @mobile {
+    .refer-to-layer {
+        // 移动端覆盖桌面端固定宽度
+        width: calc(100vw - 32px) !important;
+        max-width: calc(100vw - 32px) !important;
+    }
+    :deep(.t-popup__content) {
+        // TDesign popup 移动端尺寸约束
+        max-height: 60vh !important;
+        max-width: calc(100vw - 32px) !important;
+    }
+}
 </style>
 
 <style>

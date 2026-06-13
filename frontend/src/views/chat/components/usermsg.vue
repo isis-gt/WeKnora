@@ -361,4 +361,17 @@ html[theme-mode="dark"] {
         color: rgba(255, 255, 255, 0.9);
     }
 }
+
+@media @mobile {
+    .user_msg {
+        max-width: 85%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        box-sizing: border-box;
+    }
+    .user_attachment_card {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
 </style>

@@ -3374,4 +3374,30 @@ const getImgSrc = (url: string) => {
     text-decoration: underline;
   }
 }
+
+@media @mobile {
+  .rich-input-container {
+    max-width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .answers-input {
+    // creatChat 视图里 .answers-input 是 absolute 定位 + transform: translateX(-50%)；
+    // 在 600px 以下的硬编码媒体查询里被设为 translateX(-250px)，会把整个输入框推出视口。
+    // 这里强制还原居中行为，并让宽度真正吃满视口。
+    width: 100% !important;
+    max-width: 100%;
+    padding: 0 12px;
+    box-sizing: border-box;
+    transform: translateX(-50%);
+    textarea, input {
+      font-size: 16px !important; // iOS 防止输入框聚焦时自动缩放（需 ≥16px）
+    }
+  }
+  // 工具栏和按钮防溢出
+  :deep(.t-textarea__inner) {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
 </style>

@@ -3489,6 +3489,26 @@ const handleAddToKnowledge = (answerEvent: any) => {
   }
 }
 
+@media @mobile {
+  .tool-result-card {
+    max-width: 100%;
+  }
+  // Wiki drawer 全屏
+  :deep(.t-drawer__content-wrapper) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  // float popup 自适应
+  :deep(.float-popup) {
+    width: calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+  // 思考面板缩小内边距
+  .thinking-panel {
+    padding: 8px;
+  }
+}
+
 </style>
 
 <style lang="less">

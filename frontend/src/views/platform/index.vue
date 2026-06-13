@@ -273,4 +273,19 @@ img {
     -o-user-drag: none;
     user-drag: none;
 }
+
+@media @mobile {
+    .main {
+        min-width: 0;
+        // 移动端整页禁横向滚动：作为 chat 视图根容器的安全网，防止任何子元素溢出导致全局滚动条
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+    .platform-route-outlet {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+}
 </style>

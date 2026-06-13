@@ -1,5 +1,14 @@
 <template>
-    <div class="aside_box" :class="{ 'aside_box--collapsed': uiStore.sidebarCollapsed }">
+    <div class="menu-root">
+        <div class="hamburger-btn" @click="toggleDrawer" :title="t('menu.expandSidebar')" v-show="!drawerOpen">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+        </div>
+        <div class="drawer-overlay" v-show="drawerOpen" @click="closeDrawer"></div>
+    <div class="aside_box" :class="{ 'aside_box--collapsed': uiStore.sidebarCollapsed, 'drawer-open': drawerOpen }">
         <!-- 展开时：Logo + 折叠按钮同行 -->
         <div class="logo_row" v-if="!uiStore.sidebarCollapsed">
             <div class="logo_box" @click="router.push('/platform/knowledge-bases')" style="cursor: pointer;">
@@ -150,6 +159,7 @@
         </div>
 
     </div>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -197,6 +207,15 @@ const authStore = useAuthStore();
 const orgStore = useOrganizationStore();
 const uiStore = useUIStore();
 const commandPaletteStore = useCommandPaletteStore();
+
+// 移动端抽屉开关：仅在移动端生效，桌面端样式不依赖该状态
+const drawerOpen = ref(false);
+const toggleDrawer = () => {
+    drawerOpen.value = !drawerOpen.value;
+};
+const closeDrawer = () => {
+    drawerOpen.value = false;
+};
 
 // Platform-aware label for the ⌘K hint. navigator.platform is deprecated but
 // the alternatives (userAgentData.platform) aren't universally available yet;
@@ -844,6 +863,7 @@ const gotopage = async (path: string) => {
         }
     }
     getIcon(path)
+    closeDrawer()
 }
 
 const getImgSrc = (url: string) => {
@@ -878,6 +898,15 @@ const onDragHandleMouseDown = (e: MouseEvent) => {
 
 </script>
 <style lang="less" scoped>
+.menu-root {
+    display: contents;
+}
+
+.hamburger-btn,
+.drawer-overlay {
+    display: none;
+}
+
 .aside_box {
     min-width: 260px;
     width: 260px;
@@ -1294,6 +1323,48 @@ const onDragHandleMouseDown = (e: MouseEvent) => {
 
     .batch-checkbox {
         flex-shrink: 0;
+    }
+}
+
+@media @mobile {
+    .aside_box {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        height: 100vh;
+        height: 100dvh;
+
+        &.drawer-open {
+            transform: translateX(0);
+        }
+    }
+
+    .drawer-overlay {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 999;
+    }
+
+    .hamburger-btn {
+        display: block;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 1001;
+        background: var(--td-bg-color-container);
+        border: 1px solid var(--td-component-stroke);
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+        color: var(--td-text-color-primary);
     }
 }
 
